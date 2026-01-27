@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PromptVault.Application/PromptVault.Application.csproj" />
+    <Project Path="src/PromptVault.Domain/PromptVault.Domain.csproj" />
+    <Project Path="src/PromptVault.Infrastructure/PromptVault.Infrastructure.csproj" />
+  </Folder>
+</Solution>
