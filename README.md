@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-# promptvault
-=======
 # PromptVault
 
 A production-ready .NET 10 API for storing, versioning, and organizing AI prompts.
