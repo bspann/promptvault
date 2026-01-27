@@ -2,7 +2,7 @@
 
 A production-ready .NET 10 API for storing, versioning, and organizing AI prompts.
 
-**This is the companion repository for the blog series: [Clean Architecture in .NET 10: A Practical Guide](#)**
+**This is the companion repository for the blog series: [Clean Architecture in .NET 10: A Practical Guide](https://dev.to/spanntechwizard/clean-architecture-in-net-10-why-your-code-turns-into-spaghetti-and-how-to-prevent-it-3cam)**
 
 [![.NET](https://img.shields.io/badge/.NET-10.0-512BD4)](https://dotnet.microsoft.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -28,7 +28,7 @@ This repo follows along with a 7-part blog series:
 
 | Part | Topic | Branch |
 |------|-------|--------|
-| 0 | [Introduction: Why Your Code Turns Into Spaghetti](#) | `main` (this branch) |
+| 0 | [Introduction: Why Your Code Turns Into Spaghetti](https://dev.to/spanntechwizard/clean-architecture-in-net-10-why-your-code-turns-into-spaghetti-and-how-to-prevent-it-3cam) | `main` (this branch) |
 | 1 | [The Setup](#) | `part-1-setup` |
 | 2 | [The Domain Layer](#) | `part-2-domain` |
 | 3 | [The Application Layer](#) | `part-3-application` |
@@ -270,4 +270,3 @@ MIT License. See [LICENSE](LICENSE) for details.
 ---
 
 *Built with ☕ and Clean Architecture*
->>>>>>> 7915d16 (initial commit)
