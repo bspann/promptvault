@@ -1,3 +1,5 @@
+using PromptVault.Domain.ValueObjects;
+
 namespace PromptVault.Domain.Entities;
 
 public class Prompt
@@ -5,20 +7,20 @@ public class Prompt
     public Guid Id { get; private set; }
     public string Title { get; private set; } = null!;
     public string Content { get; private set; } = null!;
-    public string ModelType { get; private set; } = null!;
+    public ModelType ModelType { get; private set; };
     public DateTime CreatedAt { get; private set; }
     public DateTime? UpdatedAt { get; private set; }
 
     private readonly List<PromptVersion> _versions = new();
     public IReadOnlyCollection<PromptVersion> Versions => _versions.AsReadOnly();
 
-    private readonly List<string> _tags = new();
-    public IReadOnlyCollection<string> Tags => _tags.AsReadOnly();
+    private readonly List<Tag> _tags = new();
+    public IReadOnlyCollection<Tag> Tags => _tags.AsReadOnly();
 
     // EF Core needs this, but we make it private
     private Prompt() { }
 
-    public Prompt(string title, string content, string modelType)
+    public Prompt(string title, string content, ModelType modelType)
     {
         if (string.IsNullOrWhiteSpace(title))
             throw new ArgumentException("Title is required", nameof(title));
@@ -28,7 +30,7 @@ public class Prompt
         Id = Guid.NewGuid();
         Title = title.Trim();
         Content = content;
-        ModelType = modelType ?? "gpt-4";
+        ModelType = modelType;
         CreatedAt = DateTime.UtcNow;
 
         // Initial version is always created
@@ -50,16 +52,26 @@ public class Prompt
         _versions.Add(new PromptVersion(this, nextVersion, newContent, updatedBy));
     }
 
-    public void AddTag(string tag)
+    public void AddTag(string tagValue)
     {
-        var normalized = tag.Trim().ToLowerInvariant();
-        if (!_tags.Contains(normalized))
-            _tags.Add(normalized);
+        var tag = new Tag(tagValue);
+
+        if(_tags.Any(t => t.Slug == tag.Slug))
+            return;
+        
+        _tags.Add(tag);
+        UpdatedAt = DateTime.UtcNow;
     }
 
-    public void RemoveTag(string tag)
+    public void RemoveTag(string tagValue)
     {
-        var normalized = tag.Trim().ToLowerInvariant();
-        _tags.Remove(normalized);
+        var slug = new Tag(tagValue).Slug;
+        var existing = _tags.FirstOrDefault(t => t.Slug == slug);
+
+        if (existing.Value != null)
+        {
+            _tags.Remove(existing);
+            UpdatedAt = DateTime.UtcNow;
+        }
     }
 }
