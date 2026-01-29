@@ -1,0 +1,29 @@
+using MediatR;
+using PromptVault.Application.DTOs;
+using PromptVault.Application.Interfaces;
+
+namespace PromptVault.Application.Queries.GetPromptById;
+
+public class GetPromptByIdQueryHandler : IRequestHandler<GetPromptByIdQuery, Result<PromptDto>>
+{
+    private readonly IPromptRepository _repository;
+
+    public GetPromptByIdQueryHandler(IPromptRepository repository)
+    {
+        _repository = repository;
+    }
+
+    public async Task<Result<PromptDto>> Handle(GetPromptByIdQuery request, CancellationToken ct)
+    {
+        var prompt = request.IncludeVersions
+            ? await _repository.GetByIdWithVersionsAsync(request.Id, ct)
+            : await _repository.GetByIdAsync(request.Id, ct);
+
+        if (prompt == null)
+        {
+            return Result<PromptDto>.NotFound($"Prompt {request.Id} not found");
+        }
+
+        return Result<PromptDto>.Success(PromptDto.FromEntity(prompt, request.IncludeVersions));
+    }
+}
